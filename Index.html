@@ -1,1 +1,133 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLIPSCOUT AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090d16;color:#fff;
+ font-family:Arial,sans-serif;padding:20px;
+}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:#d7ff43}
+.tag{font-size:11px;color:#d7ff43;border:1px solid #d7ff43;padding:7px;border-radius:20px}
+p{color:#8995a9;font-size:13px}
+h2{font-size:20px;margin-top:30px}
+.panel{
+ background:#131c2b;border:1px solid #26334a;
+ border-radius:15px;padding:18px;margin-top:15px;
+}
+.upload{
+ border:2px dashed #43516b;border-radius:12px;
+ padding:30px 12px;text-align:center;
+}
+button{
+ background:#d7ff43;color:#10151c;border:0;
+ padding:15px;border-radius:9px;font-weight:bold;
+ width:100%;cursor:pointer;margin-top:15px;
+}
+input{display:none}
+video{width:100%;border-radius:10px;margin-top:15px}
+.categories{
+ display:grid;grid-template-columns:1fr 1fr;gap:10px;
+}
+.category{
+ background:#1c293b;padding:15px;border-radius:10px;
+ font-size:13px;
+}
+.status{color:#d7ff43;font-size:12px;margin-top:12px}
+footer{text-align:center;color:#657086;font-size:11px;margin:35px 0}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">CLIP<span>SCOUT</span></div>
+ <div class="tag">PERSONAL STUDIO</div>
+</header>
+
+<p>AI VIDEO INTELLIGENCE STUDIO</p>
+
+<div class="panel">
+ <h2>Upload your video</h2>
+ <p>Select a long video to get started.</p>
+
+ <div class="upload">
+  <div style="font-size:35px">🎬</div>
+  <p id="fileName">Choose your video file</p>
+  <label for="videoFile">
+   <button type="button">SELECT VIDEO</button>
+  </label>
+  <input type="file" id="videoFile" accept="video/*">
+ </div>
+
+ <video id="preview" controls playsinline style="display:none"></video>
+ <p id="duration"></p>
+</div>
+
+<div class="panel">
+ <h2>Moment categories</h2>
+ <div class="categories">
+  <div class="category">😂 Funny Moments</div>
+  <div class="category">🔥 Controversy</div>
+  <div class="category">⚔️ Competition</div>
+  <div class="category">😲 Reactions</div>
+  <div class="category">🎯 Hot Takes</div>
+  <div class="category">💥 Highlights</div>
+ </div>
+</div>
+
+<div class="panel">
+ <h2>Clip analysis</h2>
+ <p>Upload a video to prepare your analysis.</p>
+ <button id="analyze" disabled>ANALYZE VIDEO</button>
+ <div class="status" id="status">Waiting for video...</div>
+</div>
+
+<footer>CLIPSCOUT AI • YOUR PERSONAL CLIPPING STUDIO</footer>
+
+<script>
+const input=document.getElementById("videoFile");
+const preview=document.getElementById("preview");
+const fileName=document.getElementById("fileName");
+const duration=document.getElementById("duration");
+const analyze=document.getElementById("analyze");
+const status=document.getElementById("status");
+
+let videoURL=null;
+
+input.addEventListener("change",()=>{
+ const file=input.files[0];
+ if(!file)return;
+
+ if(videoURL)URL.revokeObjectURL(videoURL);
+ videoURL=URL.createObjectURL(file);
+
+ preview.src=videoURL;
+ preview.style.display="block";
+ fileName.textContent=file.name;
+ duration.textContent="Loading video information...";
+ analyze.disabled=true;
+ status.textContent="Reading video...";
+
+ preview.onloadedmetadata=()=>{
+  duration.textContent="Duration: "+
+   Math.floor(preview.duration/60)+" min "+
+   Math.floor(preview.duration%60)+" sec";
+  analyze.disabled=false;
+  status.textContent="Video loaded successfully.";
+ };
+});
+
+analyze.addEventListener("click",()=>{
+ status.textContent=
+ "Video ready. AI analysis engine will be connected in the next version.";
+});
+</script>
+
+</body>
+</html>
